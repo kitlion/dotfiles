@@ -75,3 +75,4 @@ alias dot-uninstall="~/.dotfiles/uninstall.sh"
 #alias debug="echo 1"
 
 alias php-clear="php artisan config:clear && php artisan cache:clear"
+alias mkhdel="ssh-keygen -f ~/.ssh/known_hosts -R"
