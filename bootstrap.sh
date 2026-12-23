@@ -86,7 +86,7 @@ install_ohmyzsh_conf()
         CONFIG_LIST=(
             "[[ -f ~/.dotfiles/.zshrc ]] && source ~/.dotfiles/.zshrc"
             "ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=22'"
-            "PROMPT=\"%F{cyan}%n@%m%f ${PROMPT}\""
+            "PROMPT=\"%F{cyan}%n@%m%f \${PROMPT}\""
         )
         i=0
         while [ "${CONFIG_LIST[i]}" != "" ]; do
