@@ -22,12 +22,13 @@ alias rlb='source ~/.bashrc; echo "Reloaded .bashrc."'
 # Goto
 alias gdf='cd ~/.dotfiles'
 alias gdk='cd ~/docker'
+alias ghd='cd ~/docker/httpdocs'
+alias gvh='cd ~/vhosts'
 alias ch='cd /etc/httpd/vhosts'
 alias ch2='cd /etc/httpd/vhosts2'
 alias vh='cd /var/www/vhosts'
 alias vh2='cd /var/www/vhosts2'
 alias mdo='cd ~/docker/'
-alias mvh='cd ~/vhosts/'
 alias mdf='df -h'
 alias mf='free -m'
 
@@ -35,6 +36,7 @@ alias mf='free -m'
 alias msm="bash ~/my-shell/server-maintenance.sh"
 alias mdns='networksetup -setnetworkserviceenabled Ethernet off; networksetup -setnetworkserviceenabled Ethernet on'
 mdu() { if [[ $@ == "" ]]; then du -sh ./*; else du -sh $@; fi }
+complete -o default mdu
 
 # Git alias
 # checks for any files flagged w/ --skip-worktree alias
