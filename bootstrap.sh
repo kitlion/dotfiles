@@ -185,6 +185,40 @@ install_fzf()
     send_message "FZF installed successfully."
 }
 
+has_command()
+{
+    local name
+    for name in "$@"; do
+        command -v "$name" > /dev/null && return 0
+    done
+    return 1
+}
+
+install_cli_tools()
+{
+    local fd_package="fd-find" missing=()
+    has_command brew && ! has_command apt-get && fd_package="fd"
+    has_command zoxide || missing+=(zoxide)
+    has_command bat batcat || missing+=(bat)
+    has_command fd fdfind || missing+=("$fd_package")
+    if [[ ${#missing[@]} -eq 0 ]]; then
+        send_message "zoxide, bat and fd are installed already."
+        return 0
+    fi
+
+    if has_command apt-get; then
+        sudo apt-get install -y "${missing[@]}"
+    elif has_command brew; then
+        brew install "${missing[@]}"
+    elif has_command yum; then
+        sudo yum install -y "${missing[@]}"
+    else
+        echo "No supported package manager found (apt-get, brew, yum)." >&2
+        return 1
+    fi || { echo "Failed to install: ${missing[*]}" >&2; return 1; }
+    send_message "Installed: ${missing[*]}"
+}
+
 all_ohmyzsh()
 {
     install_ohmyzsh
@@ -203,6 +237,7 @@ all()
     all_ohmyzsh
     all_vim
     install_fzf
+    install_cli_tools
 }
 
 isUpdate=$1
@@ -228,6 +263,7 @@ until [ "$selection" = "0" ]; do
     4 - Install Powerline Fonts
     5 - Install All In One
     6 - Install FZF
+    7 - Install zoxide, bat, fd
 
     0 - exit program
 "
@@ -241,7 +277,8 @@ until [ "$selection" = "0" ]; do
         4 ) clear; install_fonts ;;
         5 ) clear; all ;;
         6 ) clear; install_fzf ;;
+        7 ) clear; install_cli_tools ;;
         0 ) exit ;;
-        * ) clear; echo "Please enter 1, 2, 3, 4, 5, 6 or 0"
+        * ) clear; echo "Please enter 1, 2, 3, 4, 5, 6, 7 or 0"
     esac
 done

@@ -31,3 +31,6 @@ SAVEHIST=50000
 
 # Fuzzy finder
 [[ -f ~/.dotfiles/zsh/fzf.zsh ]] && source ~/.dotfiles/zsh/fzf.zsh
+
+# bat, fd, zoxide
+[[ -f ~/.dotfiles/zsh/tools.zsh ]] && source ~/.dotfiles/zsh/tools.zsh

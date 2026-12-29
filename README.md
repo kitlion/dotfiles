@@ -13,6 +13,12 @@ https://spaceship-prompt.sh/
 
 https://github.com/junegunn/fzf
 
+https://github.com/ajeetdsouza/zoxide
+
+https://github.com/sharkdp/bat
+
+https://github.com/sharkdp/fd
+
 ## How to install
 ```
 git clone https://github.com/kitlion/dotfiles ~/.dotfiles/
