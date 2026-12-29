@@ -64,9 +64,6 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
 ### NVM
-Add into .zprofile
-```
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-```
+No setup needed. `zsh/nvm.zsh` puts the default node on PATH and loads nvm on the first `nvm` call.
+
+Remove any `nvm.sh` lines from `.zshrc` / `.zprofile`, otherwise nvm still loads on every startup.

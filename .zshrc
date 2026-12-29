@@ -18,3 +18,13 @@ fi
 # fix bug git_prompt_info: character not in range
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
+
+# Default editor (git commit, crontab -e, ...)
+export EDITOR="${EDITOR:-vim}"
+
+# Keep as many commands on disk as in memory
+HISTSIZE=50000
+SAVEHIST=50000
+
+# Node Version Manager
+[[ -f ~/.dotfiles/zsh/nvm.zsh ]] && source ~/.dotfiles/zsh/nvm.zsh
