@@ -67,8 +67,9 @@ set lcs=tab:▸\ ,trail:·,eol:¬,nbsp:_
 set nolist
 " Highlight searches
 set hlsearch
-" Ignore case of searches
+" Ignore case of searches, unless the pattern has uppercase letters
 set ignorecase
+set smartcase
 " Highlight dynamically as pattern is typed
 set incsearch
 " Always show status line

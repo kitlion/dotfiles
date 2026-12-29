@@ -11,7 +11,7 @@ Plug 'airblade/vim-gitgutter'
 
 " Front-End
 Plug 'mattn/emmet-vim'
-Plug 'terryma/vim-multiple-cursors'
+Plug 'mg979/vim-visual-multi', { 'branch': 'master' }
 
 " Themes
 Plug 'dracula/vim', { 'as': 'dracula' }
