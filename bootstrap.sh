@@ -3,21 +3,12 @@
 DF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VIM_FILE="/.vimrc"
 VIM_CONFIG=$HOME$VIM_FILE
-ZSH_FILE="/.zshrc"
-ZSH_FILE_LOCAL=$HOME"/.zshrc.local"
 
 progress()
 {
-    i=0;limit=20;char="=="
-    if [ "$1" != "" ]; then
-        limit=$1
-    fi
-    if [ "$2" != "" ]; then
-        char=$2
-    fi
-    until [ "$i" == "$limit" ]; do
-        printf $char
-        i=$((i+1))
+    local i
+    for ((i = 0; i < 20; i++)); do
+        printf "=="
         sleep 0.03
     done
     echo ""
@@ -29,14 +20,14 @@ send_message()
     if [ "$1" != "" ]; then
         message=$1
     fi
-    echo $message
+    echo "$message"
     progress
 }
 
 # Change default SHELL
 install_zsh()
 {
-    if [[ ! $(grep /zsh$ /etc/shells) ]]; then
+    if ! grep -q "/zsh$" /etc/shells; then
         send_message "Start installing Zsh."
         if command -v apt-get > /dev/null; then
             sudo apt-get install -y zsh
@@ -58,7 +49,7 @@ change_shell()
 {
     install_zsh || return 1
     if [[ $SHELL != $(which zsh) ]]; then
-        chsh -s $(which zsh) $(whoami)
+        chsh -s "$(which zsh)" "$(whoami)"
         send_message "Zsh is default shell now. Exit and open your terminal again."
         sleep 2
     else
@@ -79,12 +70,7 @@ install_ohmyzsh() {
 install_ohmyzsh_conf()
 {
     if [[ -f ~/.zshrc ]]; then
-        # if [[ -L "$ZSH_FILE_LOCAL" ]]; then # Symbolic link
-        #     unlink $ZSH_FILE_LOCAL
-        #     ln -s ${DF}$ZSH_FILE $ZSH_FILE_LOCAL
-        # else
-        #     ln -s ${DF}$ZSH_FILE $ZSH_FILE_LOCAL
-        # fi
+        local custom="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
         # Configurations
         send_message "Start settings configurations for Oh-My-Zsh..."
         CONFIG_LIST=(
@@ -95,9 +81,8 @@ install_ohmyzsh_conf()
         i=0
         while [ "${CONFIG_LIST[i]}" != "" ]; do
             CONFIG=${CONFIG_LIST[i]}
-            if (( ! $(cat ~/.zshrc | grep "$CONFIG" | wc -l) > 0 ))
-            then
-                echo $CONFIG >> ~/.zshrc
+            if ! grep -qF -- "$CONFIG" ~/.zshrc; then
+                echo "$CONFIG" >> ~/.zshrc
             fi
             i=$((i+1))
         done
@@ -107,18 +92,18 @@ install_ohmyzsh_conf()
 
         # Plugins
         send_message "Install additional plugins..."
-        if [[ ! -d ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions ]]; then
-            git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+        if [[ ! -d "$custom/plugins/zsh-autosuggestions" ]]; then
+            git clone https://github.com/zsh-users/zsh-autosuggestions "$custom/plugins/zsh-autosuggestions"
         fi
-        if [[ ! -d ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting ]]; then
-            git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+        if [[ ! -d "$custom/plugins/zsh-syntax-highlighting" ]]; then
+            git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$custom/plugins/zsh-syntax-highlighting"
         fi
 
         # Install & config spaceship-prompt
-        if [[ ! -d ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/spaceship-prompt ]]; then
-            git clone https://github.com/spaceship-prompt/spaceship-prompt.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/spaceship-prompt --depth=1
-            ln -s ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/spaceship-prompt/spaceship.zsh-theme ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/spaceship.zsh-theme
-            ln -s ~/.dotfiles/zsh/spaceship.zsh $HOME/.config/spaceship.zsh
+        if [[ ! -d "$custom/themes/spaceship-prompt" ]]; then
+            git clone https://github.com/spaceship-prompt/spaceship-prompt.git "$custom/themes/spaceship-prompt" --depth=1
+            ln -s "$custom/themes/spaceship-prompt/spaceship.zsh-theme" "$custom/themes/spaceship.zsh-theme"
+            ln -s ~/.dotfiles/zsh/spaceship.zsh "$HOME/.config/spaceship.zsh"
         fi
 
         send_message "Updating plugins list..."
@@ -143,13 +128,13 @@ vim_folder()
 install_vim_conf()
 {
     if [[ -L "$VIM_CONFIG" ]]; then # Symbolic link
-        unlink $VIM_CONFIG
-        ln -s ${DF}$VIM_FILE $VIM_CONFIG
+        unlink "$VIM_CONFIG"
+        ln -s "$DF$VIM_FILE" "$VIM_CONFIG"
     elif [[ -f $VIM_CONFIG ]]; then # Already exists, backup current, make link to .dotfiles config
-        mv $VIM_CONFIG $VIM_CONFIG".bk"
-        ln -s ${DF}$VIM_FILE $VIM_CONFIG
+        mv "$VIM_CONFIG" "$VIM_CONFIG.bk"
+        ln -s "$DF$VIM_FILE" "$VIM_CONFIG"
     else
-        ln -s ${DF}$VIM_FILE $VIM_CONFIG
+        ln -s "$DF$VIM_FILE" "$VIM_CONFIG"
     fi
     send_message "VIM configurations installed successfully."
 }
@@ -255,7 +240,7 @@ all()
 
 isUpdate=$1
 if [[ $isUpdate == "true" ]]; then
-    cd ~/.dotfiles/
+    cd ~/.dotfiles/ || exit 1
     git pull origin master
     all
     clear
@@ -282,7 +267,7 @@ until [ "$selection" = "0" ]; do
     0 - exit program
 "
     echo -n "Enter selection: "
-    read selection
+    read -r selection
     echo ""
     case $selection in
         1 ) clear; install_ohmyzsh ;;
