@@ -6,9 +6,6 @@ alias c='clear'
 alias hc='history -c'
 alias l='clear; ls -la --color'
 alias o='ssh'
-alias cron='vim /var/spool/cron/root'
-alias reload='service httpd reload && service smb restart && service ungit restart'
-alias rl='reload'
 alias s='grep -r '
 
 # Application alias
@@ -24,13 +21,20 @@ alias gdf='cd ~/.dotfiles'
 alias gdk='cd ~/docker'
 alias ghd='cd ~/docker/httpdocs'
 alias gvh='cd ~/vhosts'
-alias ch='cd /etc/httpd/vhosts'
-alias ch2='cd /etc/httpd/vhosts2'
 alias vh='cd /var/www/vhosts'
 alias vh2='cd /var/www/vhosts2'
 alias mdo='cd ~/docker/'
 alias mdf='df -h'
 alias mf='free -m'
+
+# CentOS / RHEL servers only
+if [[ -d /etc/httpd ]]; then
+    alias cron='vim /var/spool/cron/root'
+    alias reload='service httpd reload && service smb restart && service ungit restart'
+    alias rl='reload'
+    alias ch='cd /etc/httpd/vhosts'
+    alias ch2='cd /etc/httpd/vhosts2'
+fi
 
 # Quick functions
 alias msm="bash ~/my-shell/server-maintenance.sh"

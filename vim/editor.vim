@@ -2,7 +2,11 @@
 set t_Co=256
 " Make Vim more useful
 " Use the OS clipboard by default (on versions compiled with `+clipboard`)
-set clipboard=unnamed
+if has('unnamedplus')
+  set clipboard=unnamedplus
+elseif has('clipboard')
+  set clipboard=unnamed
+endif
 " Enhance command-line completion
 set wildmenu
 " Allow cursor keys in insert mode
@@ -17,14 +21,12 @@ set gdefault
 set encoding=utf-8 nobomb
 " Change mapleader
 let mapleader=" "
-" Don’t add empty newlines at the end of files
-set binary
-set noeol
 " Centralize backups, swapfiles and undo history
 set backupdir=~/.vim/backups
 set directory=~/.vim/swaps
 if exists("&undodir")
   set undodir=~/.vim/undo
+  set undofile
 endif
 
 " Don’t create backups when editing files in certain directories
@@ -33,9 +35,6 @@ set backupskip=/tmp/*,/private/tmp/*
 " Respect modeline in files
 set modeline
 set modelines=4
-" Enable per-directory .vimrc files and disable unsafe commands in them
-set exrc
-set secure
 " Enable line numbers
 set nonumber
 " Enable syntax highlighting
