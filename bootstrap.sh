@@ -1,6 +1,6 @@
 #! /bin/bash
 
-DF=$(dirname `which $0`)
+DF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VIM_FILE="/.vimrc"
 VIM_CONFIG=$HOME$VIM_FILE
 ZSH_FILE="/.zshrc"
@@ -38,12 +38,16 @@ install_zsh()
 {
     if [[ ! $(grep /zsh$ /etc/shells) ]]; then
         send_message "Start installing Zsh."
-        OS_INFO=`awk -F '=' '/PRETTY_NAME/ { print $2 }' /etc/os-release`
-        if grep -q "Ubuntu" <<< "$OS_INFO"; then
+        if command -v apt-get > /dev/null; then
             sudo apt-get install -y zsh
+        elif command -v brew > /dev/null; then
+            brew install zsh
+        elif command -v yum > /dev/null; then
+            sudo yum install -y zsh
         else
-            yum install -y zsh
-        fi
+            echo "No supported package manager found (apt-get, brew, yum)." >&2
+            return 1
+        fi || { echo "Failed to install Zsh." >&2; return 1; }
         send_message "Zsh installed successfully"
     else
         send_message "Zsh are installed already."
@@ -52,7 +56,7 @@ install_zsh()
 
 change_shell()
 {
-    install_zsh
+    install_zsh || return 1
     if [[ $SHELL != $(which zsh) ]]; then
         chsh -s $(which zsh) $(whoami)
         send_message "Zsh is default shell now. Exit and open your terminal again."
@@ -63,7 +67,7 @@ change_shell()
 }
 
 install_ohmyzsh() {
-    install_zsh
+    install_zsh || return 1
     sleep 2
     clear
     if [[ ! -d ~/.oh-my-zsh ]]; then
@@ -161,11 +165,14 @@ install_vim_plug()
 
 install_fonts()
 {
-    FONT_DIR="$HOME/fonts"
-    git clone https://github.com/powerline/fonts.git --depth=1 $FONT_DIR
-    cd $FONT_DIR
-    ./install.sh
-    rm -rf $FONT_DIR
+    local font_dir
+    font_dir="$(mktemp -d)" || return 1
+    if git clone https://github.com/powerline/fonts.git --depth=1 "$font_dir"; then
+        (cd "$font_dir" && ./install.sh)
+    else
+        echo "Failed to download Powerline fonts." >&2
+    fi
+    rm -rf "$font_dir"
 }
 
 all_ohmyzsh()

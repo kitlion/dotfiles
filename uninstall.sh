@@ -1,7 +1,7 @@
 #! /bin/bash
 # Uninstall
 
-DF=$(dirname `which $0`)
+DF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VIM_FILE="/.vimrc"
 VIM_CONFIG=$HOME$VIM_FILE
 ZSH_FILE="/.zshrc"
@@ -53,8 +53,12 @@ uninstall_vim_conf()
 
 uninstall_fzf()
 {
-    ~/.fzf/uninstall
-    send_message "FZF removed."
+    if [[ -x ~/.fzf/uninstall ]]; then
+        ~/.fzf/uninstall
+        send_message "FZF removed."
+    else
+        send_message "FZF is not installed. Nothing changes."
+    fi
 }
 
 all()
@@ -73,7 +77,7 @@ until [ "$selection" = "0" ]; do
     1 - Uninstall FZF
     2 - Uninstall VIM configs
     3 - Change SHELL to Bash
-    4 - Install All In One
+    4 - Uninstall All In One
 
     0 - exit program
 "
