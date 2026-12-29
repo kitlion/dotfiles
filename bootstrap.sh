@@ -175,6 +175,16 @@ install_fonts()
     rm -rf "$font_dir"
 }
 
+install_fzf()
+{
+    if [[ ! -d ~/.fzf ]]; then
+        git clone --depth=1 https://github.com/junegunn/fzf.git ~/.fzf || return 1
+    fi
+    # Binary only: shell integration lives in zsh/fzf.zsh
+    ~/.fzf/install --bin || return 1
+    send_message "FZF installed successfully."
+}
+
 all_ohmyzsh()
 {
     install_ohmyzsh
@@ -192,6 +202,7 @@ all()
 {
     all_ohmyzsh
     all_vim
+    install_fzf
 }
 
 isUpdate=$1
@@ -216,6 +227,7 @@ until [ "$selection" = "0" ]; do
     3 - Install Vim Plug
     4 - Install Powerline Fonts
     5 - Install All In One
+    6 - Install FZF
 
     0 - exit program
 "
@@ -228,7 +240,8 @@ until [ "$selection" = "0" ]; do
         3 ) clear; all_vim ;;
         4 ) clear; install_fonts ;;
         5 ) clear; all ;;
+        6 ) clear; install_fzf ;;
         0 ) exit ;;
-        * ) clear; echo "Please enter 1, 2, 3, 4 or 0"
+        * ) clear; echo "Please enter 1, 2, 3, 4, 5, 6 or 0"
     esac
 done

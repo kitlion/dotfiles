@@ -28,3 +28,6 @@ SAVEHIST=50000
 
 # Node Version Manager
 [[ -f ~/.dotfiles/zsh/nvm.zsh ]] && source ~/.dotfiles/zsh/nvm.zsh
+
+# Fuzzy finder
+[[ -f ~/.dotfiles/zsh/fzf.zsh ]] && source ~/.dotfiles/zsh/fzf.zsh

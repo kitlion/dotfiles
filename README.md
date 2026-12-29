@@ -11,6 +11,8 @@ https://github.com/powerline/fonts
 
 https://spaceship-prompt.sh/
 
+https://github.com/junegunn/fzf
+
 ## How to install
 ```
 git clone https://github.com/kitlion/dotfiles ~/.dotfiles/
