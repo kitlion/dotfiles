@@ -51,6 +51,14 @@ uninstall_vim_conf()
     send_message "Vim's configurations removed."
 }
 
+uninstall_tmux_conf()
+{
+    if [[ -L ~/.tmux.conf ]]; then # Unlink Symbolic link
+        unlink ~/.tmux.conf
+    fi
+    send_message "Tmux's configurations removed."
+}
+
 uninstall_fzf()
 {
     if [[ -x ~/.fzf/uninstall ]]; then
@@ -65,6 +73,7 @@ all()
 {
     change_shell
     uninstall_vim_conf
+    uninstall_tmux_conf
     uninstall_fzf
 }
 
@@ -78,6 +87,7 @@ until [ "$selection" = "0" ]; do
     2 - Uninstall VIM configs
     3 - Change SHELL to Bash
     4 - Uninstall All In One
+    5 - Uninstall Tmux configs
 
     0 - exit program
 "
@@ -89,7 +99,8 @@ until [ "$selection" = "0" ]; do
         2 ) clear; uninstall_vim_conf ;;
         3 ) clear; change_shell ;;
         4 ) clear; all ;;
+        5 ) clear; uninstall_tmux_conf ;;
         0 ) exit ;;
-        * ) clear; echo "Please enter 1, 2, 3, 4 or 0"
+        * ) clear; echo "Please enter 1, 2, 3, 4, 5 or 0"
     esac
 done

@@ -163,6 +163,18 @@ install_vim_plug()
     $(which vim) -u ~/.vimrc -i NONE -c "PlugInstall" -c "qa"
 }
 
+install_tmux_conf()
+{
+    local source="$DF/.tmux.conf" target="$HOME/.tmux.conf"
+    if [[ -L "$target" ]]; then # Symbolic link
+        unlink "$target"
+    elif [[ -e "$target" ]]; then # Already exists, keep a dated backup
+        mv "$target" "$target.bk-$(date +%Y%m%d%H%M%S)" || return 1
+    fi
+    ln -s "$source" "$target" || return 1
+    send_message "Tmux configurations installed successfully."
+}
+
 install_fonts()
 {
     local font_dir
@@ -236,6 +248,7 @@ all()
 {
     all_ohmyzsh
     all_vim
+    install_tmux_conf
     install_fzf
     install_cli_tools
 }
@@ -264,6 +277,7 @@ until [ "$selection" = "0" ]; do
     5 - Install All In One
     6 - Install FZF
     7 - Install zoxide, bat, fd
+    8 - Install Tmux configs
 
     0 - exit program
 "
@@ -278,7 +292,8 @@ until [ "$selection" = "0" ]; do
         5 ) clear; all ;;
         6 ) clear; install_fzf ;;
         7 ) clear; install_cli_tools ;;
+        8 ) clear; install_tmux_conf ;;
         0 ) exit ;;
-        * ) clear; echo "Please enter 1, 2, 3, 4, 5, 6, 7 or 0"
+        * ) clear; echo "Please enter 1, 2, 3, 4, 5, 6, 7, 8 or 0"
     esac
 done
